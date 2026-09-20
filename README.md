@@ -1,63 +1,34 @@
 Hanover Baseball Weather Analysis
 
-This project explores the relationship between weather conditions and the Hanover College baseball team’s 2025 season performance. It was completed during my May Term Data Wrangling & Management course as a way to practice real-world data workflows: scraping, cleaning, storing, and analyzing data.
+This project looks at how weather conditions affected the Hanover College baseball team's performance during the 2025 season. I built it during my May Term Data Wrangling and Management course to get hands on practice with a full data workflow: scraping, cleaning, storing, and analyzing data.
 
-🚀 Project Overview
+Project Overview
 
-Data Collection: Scraped Hanover’s 2025 baseball schedule.
+I scraped Hanover's 2025 baseball schedule and stored the game and weather data in an SQLite database (hanover.db). From there I cleaned and transformed everything with Pandas, then measured win/loss records against temperature range and weather condition. I used Matplotlib to build bar charts showing the performance trends.
 
-Database Management: Stored game and weather data in an SQLite database (hanover.db).
+Key Insights
 
-Data Wrangling: Cleaned and transformed the data using Pandas.
+The team's performance varied noticeably across temperature ranges, from the 30 to 40 degree range up through 70 plus. Win percentage also showed clear differences depending on conditions like sunny, cloudy, or rainy days. Building this as a reusable pipeline means it's easy to rerun for future seasons instead of starting from scratch each time.
 
-Analysis: Measured win/loss records by temperature range and weather condition.
+Tech Stack
 
-Visualization: Generated bar charts with Matplotlib to highlight performance trends.
+Python for the wrangling and analysis, Pandas for data manipulation, SQLite for storage and queries, and Matplotlib for visualization.
 
-📊 Key Insights
+Files
 
-The team’s performance varied across temperature ranges (30–40°F up to 70°F+).
+scrapeAndIntoJSON.py scrapes Hanover's schedule and outputs JSON.
+fromJSONToCouchDb.py imports the JSON data into CouchDB (experimental).
+fromCouchDbIntoNeo4j.py transfers data into Neo4j for relationship analysis.
+reports.py runs the queries, does the analysis, and generates the charts as PNGs.
 
-Win percentage showed clear differences depending on conditions (sunny, cloudy, rainy).
+Example Output
 
-Building a reusable data pipeline made the process scalable and adaptable for future seasons.
+temp_range_win_loss.png shows the win/loss record by temperature range.
+condition_win_pct.png shows win percentage by weather condition.
 
-🛠️ Tech Stack
+Future Improvements
 
-Python (data wrangling & analysis)
+I'd like to expand the dataset with more seasons or other teams for comparison, automate the scraping and updates with scheduled jobs, and try building out a dashboard with Plotly or Tableau instead of static charts. Integrating a live weather or sports API instead of static data would also be a good next step.
 
-Pandas (data manipulation)
-
-SQLite (database storage & queries)
-
-Matplotlib (data visualization)
-
-📂 Files
-
-scrapeAndIntoJSON.py – Scrapes Hanover’s schedule and outputs JSON.
-
-fromJSONToCouchDb.py – Imports JSON data into CouchDB (experimental).
-
-fromCouchDbIntoNeo4j.py – Transfers data into Neo4j for relationship analysis.
-
-reports.py – Runs queries, analyzes results, and creates charts (.png).
-
-📸 Example Output
-
-temp_range_win_loss.png → Win/loss record by temperature range
-
-condition_win_pct.png → Win percentage by weather condition
-
-🔮 Future Improvements
-
-Expand dataset with more seasons or other teams for comparison.
-
-Automate scraping & updates via scheduled jobs.
-
-Explore advanced visualizations or dashboards (Plotly, Tableau).
-
-Integrate APIs for real-time weather or sports data.
-
-💡 This project helped me improve my skills in data wrangling, database design, and visualization. If you’d like to dive into the code or collaborate on extending the analysis, feel free to reach out!
-
+This project helped me get a lot more comfortable with data wrangling, database design, and visualization end to end.
 Do you want me to also add setup instructions (like how to run reports.py and see the charts), or keep it more as a portfolio-style README?
